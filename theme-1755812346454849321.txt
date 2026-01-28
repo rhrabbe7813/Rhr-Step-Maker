@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>টপ ১ স্টেপ মেকার | Top 1 Step Maker | Rhr Team</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+        }
+        
+        :root {
+            --primary-color: #00b894;
+            --secondary-color: #0984e3;
+            --accent-color: #fd79a8;
+            --bg-color: #0c0c1a;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --text-color: #ffffff;
+            --text-secondary: #b0b0d0;
+            --border-color: rgba(255, 255, 255, 0.1);
+            --shadow-color: rgba(0, 0, 0, 0.3);
+            --button-bg: rgba(255, 255, 255, 0.1);
+        }
+        
+        .light-mode {
+            --primary-color: #00a085;
+            --secondary-color: #0077b6;
+            --accent-color: #e84393;
+            --bg-color: #f5f7fa;
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --text-color: #2d3436;
+            --text-secondary: #636e72;
+            --border-color: rgba(0, 0, 0, 0.1);
+            --shadow-color: rgba(0, 0, 0, 0.1);
+            --button-bg: rgba(0, 0, 0, 0.05);
+        }
+        
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            min-height: 100vh;
+            padding: 15px;
+            font-family: 'Poppins', 'Hind Siliguri', sans-serif;
+            font-size: 14px;
+        }
+        
+        body.bangla {
+            font-family: 'Hind Siliguri', 'Poppins', sans-serif;
+        }
+        
+        .container {
+            max-width: 100%;
+            margin: 0 auto;
+            padding: 0;
+        }
+        
+        /* Header Styles - Mobile Optimized */
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border-color);
+            flex-wrap: nowrap;
+            gap: 10px;
+        }
+        
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex: 1;
+            min-width: 0;
+        }
+        
+        .logo-icon {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            flex-shrink: 0;
+        }
+        
+        .logo-text-container {
+            min-width: 0;
+            flex: 1;
+        }
+        
+        .logo-text {
+            font-size: 1.4rem;
+            font-weight: 800;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .team-tag {
+            display: inline-block;
+            background: linear-gradient(45deg, var(--accent-color), #ff7675);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            margin-left: 5px;
+            vertical-align: middle;
+        }
+        
+        .header-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+        
+        .control-toggle {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+            cursor: pointer;
+        }
+        
+        .toggle-switch {
+            width: 40px;
+            height: 20px;
+            background: var(--button-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            position: relative;
+        }
+        
+        .toggle-switch::after {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 16px;
+            height: 16px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            transition: transform 0.3s;
+        }
+        
+        .theme-toggle .toggle-switch::after {
+            background: var(--primary-color);
+        }
+        
+        .language-toggle .toggle-switch::after {
+            background: var(--secondary-color);
+            content: 'EN';
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.6rem;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .light-mode .theme-toggle .toggle-switch::after {
+            transform: translateX(20px);
+        }
+        
+        body.bangla .language-toggle .toggle-switch::after {
+            content: 'বাং';
+            background: var(--accent-color);
+            transform: translateX(20px);
+        }
+        
+        .toggle-label {
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+            white-space: nowrap;
+        }
+        
+        /* Top Buttons - Mobile Optimized */
+        .top-buttons {
+            display: flex;
+            gap: 10px;
+            margin: 0 0 25px;
+            width: 100%;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        
+        .top-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 15px;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 4px 10px rgba(0, 184, 148, 0.3);
+            flex: 1;
+            min-width: 140px;
+            font-size: 0.9rem;
+            text-align: center;
+        }
+        
+        .top-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 184, 148, 0.5);
+        }
+        
+        .top-btn.telegram {
+            background: linear-gradient(45deg, #0088cc, #005a8c);
+            box-shadow: 0 4px 10px rgba(0, 136, 204, 0.3);
+        }
+        
+        .top-btn.telegram:hover {
+            box-shadow: 0 6px 15px rgba(0, 136, 204, 0.5);
+        }
+        
+        /* Calculator Section - Mobile Optimized */
+        .calculator-section {
+            width: 100%;
+            margin: 0 auto 25px;
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 20px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 8px 20px var(--shadow-color);
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .section-title i {
+            color: var(--primary-color);
+        }
+        
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .input-box {
+            width: 100%;
+        }
+        
+        .input-box label {
+            display: block;
+            margin-bottom: 6px;
+            color: var(--text-secondary);
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+        
+        .input-box input {
+            width: 100%;
+            padding: 12px;
+            background: var(--button-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-color);
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        
+        .input-box input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 2px rgba(0, 184, 148, 0.2);
+        }
+        
+        .input-box .info-text {
+            margin-top: 4px;
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+        
+        .generate-btn {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 15px;
+        }
+        
+        .generate-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 15px rgba(0, 184, 148, 0.3);
+        }
+        
+        .generate-btn i {
+            margin-right: 8px;
+        }
+        
+        /* Result Section - Mobile Optimized */
+        .result-section {
+            width: 100%;
+            margin: 0 auto 25px;
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 20px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 8px 20px var(--shadow-color);
+        }
+        
+        .result-header {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .result-title {
+            font-size: 1.4rem;
+            color: var(--primary-color);
+            text-align: center;
+        }
+        
+        .result-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+        
+        .action-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 8px 15px;
+            background: var(--button-bg);
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+            flex: 1;
+        }
+        
+        .copy-btn {
+            background: linear-gradient(45deg, #4CAF50, #2E7D32);
+            color: white;
+            border: none;
+        }
+        
+        .telegram-btn {
+            background: linear-gradient(45deg, #0088cc, #005a8c);
+            color: white;
+            text-decoration: none;
+            border: none;
+        }
+        
+        .action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .strategy-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            font-size: 0.85rem;
+        }
+        
+        .strategy-table th {
+            background: rgba(0, 184, 148, 0.15);
+            padding: 10px 5px;
+            text-align: center;
+            font-weight: 600;
+            color: var(--primary-color);
+            font-size: 0.9rem;
+        }
+        
+        .light-mode .strategy-table th {
+            background: rgba(0, 184, 148, 0.1);
+        }
+        
+        .strategy-table td {
+            padding: 10px 5px;
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .strategy-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .strategy-table tr:hover {
+            background: rgba(255, 255, 255, 0.03);
+        }
+        
+        .light-mode .strategy-table tr:hover {
+            background: rgba(0, 0, 0, 0.03);
+        }
+        
+        .level-badge {
+            display: inline-block;
+            background: rgba(0, 184, 148, 0.2);
+            color: var(--primary-color);
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.8rem;
+        }
+        
+        .light-mode .level-badge {
+            background: rgba(0, 184, 148, 0.15);
+        }
+        
+        .amount-cell {
+            font-weight: 600;
+            color: #4CAF50;
+        }
+        
+        .total-cell {
+            font-weight: 600;
+            color: #FF9800;
+        }
+        
+        /* Steps Section - Mobile Optimized */
+        .steps-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .step-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 10px var(--shadow-color);
+        }
+        
+        .step-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 184, 148, 0.2);
+        }
+        
+        .step-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+        
+        .step-number {
+            display: inline-block;
+            background: var(--primary-color);
+            color: white;
+            width: 30px;
+            height: 30px;
+            line-height: 30px;
+            border-radius: 50%;
+            margin-bottom: 10px;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+        
+        .step-title {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--text-color);
+        }
+        
+        .step-description {
+            color: var(--text-secondary);
+            line-height: 1.5;
+            font-size: 0.9rem;
+        }
+        
+        /* Bottom Buttons - Mobile Optimized */
+        .buttons-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin: 30px 0 20px;
+        }
+        
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 14px 20px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        
+        .btn-telegram {
+            background: linear-gradient(45deg, #0088cc, #005a8c);
+            color: white;
+            box-shadow: 0 4px 10px rgba(0, 136, 204, 0.4);
+        }
+        
+        .btn-telegram:hover {
+            background: linear-gradient(45deg, #0077b5, #004a75);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 15px rgba(0, 136, 204, 0.6);
+        }
+        
+        .btn-join {
+            background: linear-gradient(45deg, var(--accent-color), #ff7675);
+            color: white;
+            box-shadow: 0 4px 10px rgba(253, 121, 168, 0.4);
+        }
+        
+        .btn-join:hover {
+            background: linear-gradient(45deg, #e84393, #ff5252);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 15px rgba(253, 121, 168, 0.6);
+        }
+        
+        .btn-icon {
+            font-size: 1.1rem;
+        }
+        
+        /* Footer - Mobile Optimized */
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 15px;
+            color: var(--text-secondary);
+            border-top: 1px solid var(--border-color);
+            font-size: 0.85rem;
+        }
+        
+        .copyright {
+            font-size: 0.8rem;
+            margin-top: 8px;
+        }
+        
+        .rhr-highlight {
+            color: var(--accent-color);
+            font-weight: 700;
+        }
+        
+        /* Desktop Responsive */
+        @media (min-width: 768px) {
+            body {
+                padding: 20px;
+                font-size: 16px;
+            }
+            
+            .container {
+                max-width: 1200px;
+                padding: 20px;
+            }
+            
+            .header-top {
+                margin-bottom: 30px;
+            }
+            
+            .logo-text {
+                font-size: 2rem;
+            }
+            
+            .logo-icon {
+                font-size: 2.5rem;
+            }
+            
+            .team-tag {
+                font-size: 0.9rem;
+                padding: 4px 12px;
+            }
+            
+            .top-buttons {
+                flex-direction: row;
+                justify-content: center;
+                gap: 20px;
+            }
+            
+            .top-btn {
+                min-width: 200px;
+                font-size: 1rem;
+                padding: 12px 25px;
+            }
+            
+            .calculator-section, .result-section {
+                max-width: 800px;
+                padding: 30px;
+                border-radius: 20px;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .input-group {
+                flex-direction: row;
+                gap: 20px;
+            }
+            
+            .input-box {
+                min-width: 250px;
+            }
+            
+            .generate-btn {
+                font-size: 1.2rem;
+                padding: 16px;
+            }
+            
+            .result-title {
+                font-size: 1.8rem;
+            }
+            
+            .result-header {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+            }
+            
+            .result-actions {
+                justify-content: flex-end;
+            }
+            
+            .action-btn {
+                flex: none;
+                padding: 10px 20px;
+            }
+            
+            .strategy-table {
+                font-size: 1rem;
+            }
+            
+            .strategy-table th, 
+            .strategy-table td {
+                padding: 15px 10px;
+            }
+            
+            .steps-container {
+                flex-direction: row;
+                gap: 30px;
+            }
+            
+            .step-card {
+                width: 280px;
+                padding: 30px;
+            }
+            
+            .step-icon {
+                font-size: 3.5rem;
+            }
+            
+            .step-number {
+                width: 40px;
+                height: 40px;
+                line-height: 40px;
+            }
+            
+            .step-title {
+                font-size: 1.5rem;
+            }
+            
+            .step-description {
+                font-size: 1rem;
+            }
+            
+            .buttons-container {
+                flex-direction: row;
+                gap: 25px;
+                justify-content: center;
+            }
+            
+            .btn {
+                min-width: 220px;
+                padding: 16px 35px;
+            }
+            
+            footer {
+                margin-top: 50px;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body class="dark-mode bangla">
+    <div class="container">
+        <!-- Header - Mobile Optimized -->
+        <div class="header-top">
+            <div class="logo-section">
+                <div class="logo-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <div class="logo-text-container">
+                    <h1 class="logo-text" data-en="RHR STEP MAKER" data-bn="RHR স্টেপ মেকার">RHR স্টেপ মেকার <span class="team-tag">RHR</span></h1>
+                </div>
+            </div>
+            
+            <div class="header-controls">
+                <div class="control-toggle language-toggle" id="languageToggle">
+                    <div class="toggle-switch"></div>
+                    <div class="toggle-label" data-en="Language" data-bn="ভাষা">ভাষা</div>
+                </div>
+                
+                <div class="control-toggle theme-toggle" id="themeToggle">
+                    <div class="toggle-switch"></div>
+                    <div class="toggle-label" data-en="Theme" data-bn="থিম">থিম</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Top Buttons - Mobile Optimized -->
+        <div class="top-buttons">
+            <a href="https://t.me/hgnice_officials" class="top-btn telegram" target="_blank">
+                <i class="fab fa-telegram"></i> <span data-en="Join Telegram" data-bn="টেলিগ্রাম জয়েন">টেলিগ্রাম জয়েন</span>
+            </a>
+            <a href="https://t.me/+JFHGZxGfv5Q0Y2Nl" class="top-btn" target="_blank">
+                <i class="fas fa-users"></i> <span data-en="Join Team" data-bn="টিম জয়েন">টিম জয়েন</span>
+            </a>
+        </div>
+        
+        <!-- Calculator Section - Mobile Optimized -->
+        <div class="calculator-section">
+            <h2 class="section-title"><i class="fas fa-calculator"></i> <span data-en="Strategy Calculator" data-bn="স্ট্র্যাটেজি ক্যালকুলেটর">স্ট্র্যাটেজি ক্যালকুলেটর</span></h2>
+            
+            <div class="input-group">
+                <div class="input-box">
+                    <label for="capital" data-en="Total Amount (৳)" data-bn="মোট টাকা (৳)">মোট টাকা (৳)</label>
+                    <input type="number" id="capital" value="2000" min="100" max="100000" step="1">
+                    <div class="info-text" data-en="Enter your total investment" data-bn="আপনার মোট বিনিয়োগ লিখুন">আপনার মোট বিনিয়োগ লিখুন</div>
+                </div>
+                
+                <div class="input-box">
+                    <label for="steps" data-en="Steps (Max 10)" data-bn="স্টেপ (সর্বোচ্চ ১০)">স্টেপ (সর্বোচ্চ ১০)</label>
+                    <input type="number" id="steps" value="10" min="2" max="10" step="1">
+                    <div class="info-text" data-en="Max 10 steps allowed" data-bn="সর্বোচ্চ ১০ স্টেপ">সর্বোচ্চ ১০ স্টেপ</div>
+                </div>
+            </div>
+            
+            <button class="generate-btn" id="generateBtn">
+                <i class="fas fa-bolt"></i> <span data-en="Generate Strategy" data-bn="স্ট্র্যাটেজি তৈরি">স্ট্র্যাটেজি তৈরি</span>
+            </button>
+        </div>
+        
+        <!-- Result Section - Mobile Optimized -->
+        <div class="result-section" id="resultSection">
+            <div class="result-header">
+                <h2 class="result-title" data-en="Generated Strategy" data-bn="তৈরি স্ট্র্যাটেজি">তৈরি স্ট্র্যাটেজি</h2>
+                <div class="result-actions">
+                    <button class="action-btn copy-btn" id="copyPlanBtn">
+                        <i class="far fa-copy"></i> <span data-en="Copy" data-bn="কপি">কপি</span>
+                    </button>
+                    <a href="https://t.me/hgnice_officials" class="action-btn telegram-btn" target="_blank">
+                        <i class="fab fa-telegram"></i> <span data-en="Telegram" data-bn="টেলিগ্রাম">টেলিগ্রাম</span>
+                    </a>
+                </div>
+            </div>
+            
+            <table class="strategy-table" id="strategyTable">
+                <thead>
+                    <tr>
+                        <th data-en="STEP" data-bn="স্টেপ">স্টেপ</th>
+                        <th data-en="AMOUNT" data-bn="টাকা">টাকা</th>
+                        <th data-en="TOTAL" data-bn="মোট">মোট</th>
+                    </tr>
+                </thead>
+                <tbody id="strategyBody">
+                    <!-- Strategy will be generated here -->
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- Steps Section - Mobile Optimized -->
+        <div class="steps-container">
+            <div class="step-card">
+                <div class="step-number">১</div>
+                <div class="step-icon"><i class="fas fa-money-bill-wave"></i></div>
+                <h3 class="step-title" data-en="Enter Amount" data-bn="টাকা ইনপুট">টাকা ইনপুট</h3>
+                <p class="step-description" data-en="Input your total investment amount" data-bn="আপনার মোট বিনিয়োগের পরিমাণ লিখুন">আপনার মোট বিনিয়োগের পরিমাণ লিখুন</p>
+            </div>
+            
+            <div class="step-card">
+                <div class="step-number">২</div>
+                <div class="step-icon"><i class="fas fa-cogs"></i></div>
+                <h3 class="step-title" data-en="Generate Plan" data-bn="প্ল্যান তৈরি">প্ল্যান তৈরি</h3>
+                <p class="step-description" data-en="Create your step-by-step plan" data-bn="আপনার ধাপে ধাপে প্ল্যান তৈরি করুন">আপনার ধাপে ধাপে প্ল্যান তৈরি করুন</p>
+            </div>
+            
+            <div class="step-card">
+                <div class="step-number">৩</div>
+                <div class="step-icon"><i class="fas fa-chart-line"></i></div>
+                <h3 class="step-title" data-en="Follow Strategy" data-bn="স্ট্র্যাটেজি ফলো">স্ট্র্যাটেজি ফলো</h3>
+                <p class="step-description" data-en="Use amounts to maximize profits" data-bn="টাকার পরিমাণ অনুসরণ করে লাভ বৃদ্ধি করুন">টাকার পরিমাণ অনুসরণ করে লাভ বৃদ্ধি করুন</p>
+            </div>
+        </div>
+        
+        <!-- Bottom Buttons - Mobile Optimized -->
+        <div class="buttons-container">
+            <a href="https://t.me/hgnice_officials" class="btn btn-telegram" target="_blank">
+                <i class="fab fa-telegram btn-icon"></i> <span data-en="Join Telegram Channel" data-bn="টেলিগ্রাম চ্যানেল">টেলিগ্রাম চ্যানেল</span>
+            </a>
+            
+            <a href="https://t.me/+JFHGZxGfv5Q0Y2Nl" class="btn btn-join" target="_blank">
+                <i class="fas fa-users btn-icon"></i> <span data-en="Join Our Team" data-bn="আমাদের টিম">আমাদের টিম</span>
+            </a>
+        </div>
+        
+        <!-- Footer - Mobile Optimized -->
+        <footer>
+            <p data-en="Start using our strategy generator today" data-bn="আজই স্ট্র্যাটেজি জেনারেটর ব্যবহার শুরু করুন">আজই স্ট্র্যাটেজি জেনারেটর ব্যবহার শুরু করুন</p>
+            <p class="copyright">© ২০২৪ <span class="rhr-highlight" data-en="RABBEVAI" data-bn="RABBEVAI">টপ ১ স্টেপ মেকার</span> - <span class="rhr-highlight">RHR TEAM</span></p>
+        </footer>
+    </div>
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const body = document.body;
+            
+            // Theme Toggle
+            const themeToggle = document.getElementById('themeToggle');
+            themeToggle.addEventListener('click', function() {
+                if (body.classList.contains('light-mode')) {
+                    body.classList.remove('light-mode');
+                    body.classList.add('dark-mode');
+                    localStorage.setItem('theme', 'dark');
+                } else {
+                    body.classList.remove('dark-mode');
+                    body.classList.add('light-mode');
+                    localStorage.setItem('theme', 'light');
+                }
+            });
+            
+            // Language Toggle
+            const languageToggle = document.getElementById('languageToggle');
+            languageToggle.addEventListener('click', function() {
+                if (body.classList.contains('bangla')) {
+                    body.classList.remove('bangla');
+                    body.classList.add('english');
+                    localStorage.setItem('language', 'english');
+                    updateLanguage('english');
+                } else {
+                    body.classList.remove('english');
+                    body.classList.add('bangla');
+                    localStorage.setItem('language', 'bangla');
+                    updateLanguage('bangla');
+                }
+            });
+            
+            // Load saved theme and language
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme) {
+                body.classList.remove('dark-mode', 'light-mode');
+                body.classList.add(savedTheme + '-mode');
+            }
+            
+            const savedLanguage = localStorage.getItem('language') || 'bangla';
+            if (savedLanguage) {
+                body.classList.remove('bangla', 'english');
+                body.classList.add(savedLanguage);
+                updateLanguage(savedLanguage);
+            }
+            
+            // Update all text elements based on language
+            function updateLanguage(lang) {
+                const textElements = document.querySelectorAll('[data-en][data-bn]');
+                textElements.forEach(element => {
+                    if (lang === 'english') {
+                        element.textContent = element.getAttribute('data-en');
+                    } else {
+                        element.textContent = element.getAttribute('data-bn');
+                    }
+                });
+                
+                // Update table headers separately
+                const tableHeaders = document.querySelectorAll('.strategy-table th[data-en][data-bn]');
+                tableHeaders.forEach(th => {
+                    if (lang === 'english') {
+                        th.textContent = th.getAttribute('data-en');
+                    } else {
+                        th.textContent = th.getAttribute('data-bn');
+                    }
+                });
+            }
+            
+            // Initialize with default strategy
+            generateStrategy();
+            
+            // Generate strategy when button is clicked
+            document.getElementById('generateBtn').addEventListener('click', generateStrategy);
+            
+            // Copy plan functionality
+            document.getElementById('copyPlanBtn').addEventListener('click', copyPlanToClipboard);
+            
+            // Generate strategy function
+            function generateStrategy() {
+                const capital = parseFloat(document.getElementById('capital').value);
+                const steps = parseInt(document.getElementById('steps').value);
+                const isEnglish = body.classList.contains('english');
+                
+                // Validate inputs
+                if (isNaN(capital) || capital <= 0) {
+                    alert(isEnglish ? 'Please enter a valid amount' : 'দয়া করে সঠিক টাকার পরিমাণ লিখুন');
+                    return;
+                }
+                
+                if (isNaN(steps) || steps < 2 || steps > 10) {
+                    alert(isEnglish ? 'Steps must be between 2 and 10' : 'স্টেপ সংখ্যা ২ থেকে ১০ এর মধ্যে হতে হবে');
+                    return;
+                }
+                
+                // Generate amounts using a doubling pattern
+                const amounts = [];
+                let totalUsed = 0;
+                
+                // Calculate the base multiplier based on steps
+                const totalMultiplier = Math.pow(2, steps) - 1;
+                const baseAmount = capital / totalMultiplier;
+                
+                // Generate amounts for each step
+                for (let i = 0; i < steps; i++) {
+                    const stepAmount = baseAmount * Math.pow(2, i);
+                    totalUsed += stepAmount;
+                    
+                    amounts.push({
+                        step: i + 1,
+                        amount: stepAmount,
+                        total: totalUsed
+                    });
+                }
+                
+                // Adjust the last amount to make total exactly equal to capital
+                if (amounts.length > 0) {
+                    const lastIndex = amounts.length - 1;
+                    const difference = capital - amounts[lastIndex].total;
+                    amounts[lastIndex].amount += difference;
+                    amounts[lastIndex].total = capital;
+                }
+                
+                // Display the strategy
+                displayStrategy(amounts);
+            }
+            
+            // Display strategy in table
+            function displayStrategy(strategy) {
+                const strategyBody = document.getElementById('strategyBody');
+                const isEnglish = body.classList.contains('english');
+                strategyBody.innerHTML = '';
+                
+                strategy.forEach(item => {
+                    const row = document.createElement('tr');
+                    
+                    const stepCell = document.createElement('td');
+                    const stepText = isEnglish ? 'STEP' : 'স্টেপ';
+                    stepCell.innerHTML = `<span class="level-badge">${stepText} ${item.step}</span>`;
+                    
+                    const amountCell = document.createElement('td');
+                    amountCell.classList.add('amount-cell');
+                    amountCell.textContent = `৳${item.amount.toFixed(2)}`;
+                    
+                    const totalCell = document.createElement('td');
+                    totalCell.classList.add('total-cell');
+                    totalCell.textContent = `৳${item.total.toFixed(2)}`;
+                    
+                    row.appendChild(stepCell);
+                    row.appendChild(amountCell);
+                    row.appendChild(totalCell);
+                    
+                    strategyBody.appendChild(row);
+                });
+                
+                // Add total row
+                const totalRow = document.createElement('tr');
+                totalRow.style.backgroundColor = 'rgba(0, 184, 148, 0.05)';
+                
+                if (body.classList.contains('light-mode')) {
+                    totalRow.style.backgroundColor = 'rgba(0, 184, 148, 0.1)';
+                }
+                
+                const totalLabelCell = document.createElement('td');
+                totalLabelCell.innerHTML = `<strong>${isEnglish ? 'TOTAL' : 'মোট'}</strong>`;
+                
+                const totalAmountCell = document.createElement('td');
+                const lastAmount = strategy[strategy.length - 1];
+                totalAmountCell.innerHTML = `<strong>৳${lastAmount ? lastAmount.total.toFixed(2) : '0.00'}</strong>`;
+                totalAmountCell.style.color = 'var(--primary-color)';
+                
+                const emptyCell = document.createElement('td');
+                const capital = parseFloat(document.getElementById('capital').value);
+                emptyCell.innerHTML = `<strong>৳${capital.toFixed(2)}</strong>`;
+                emptyCell.style.color = 'var(--primary-color)';
+                
+                totalRow.appendChild(totalLabelCell);
+                totalRow.appendChild(totalAmountCell);
+                totalRow.appendChild(emptyCell);
+                strategyBody.appendChild(totalRow);
+            }
+            
+            // Copy plan to clipboard
+            function copyPlanToClipboard() {
+                const capital = parseFloat(document.getElementById('capital').value);
+                const steps = parseInt(document.getElementById('steps').value);
+                const isEnglish = body.classList.contains('english');
+                
+                // Generate text for clipboard
+                let text = isEnglish ? 
+                    `TOP 1 STEP MAKER (Rhr Team) - Generated Strategy\n` :
+                    `টপ ১ স্টেপ মেকার (Rhr Team) - তৈরি স্ট্র্যাটেজি\n`;
+                
+                text += isEnglish ? 
+                    `Total Amount: ৳${capital.toFixed(2)}\n` :
+                    `মোট টাকা: ৳${capital.toFixed(2)}\n`;
+                    
+                text += isEnglish ? 
+                    `Steps: ${steps}\n\n` :
+                    `স্টেপ সংখ্যা: ${steps}\n\n`;
+                    
+                text += isEnglish ? 
+                    `| STEP | AMOUNT | TOTAL |\n` :
+                    `| স্টেপ | টাকা | মোট |\n`;
+                    
+                text += `|---|---|---|\n`;
+                
+                // Get strategy data from table
+                const rows = document.querySelectorAll('#strategyBody tr');
+                rows.forEach(row => {
+                    const cells = row.querySelectorAll('td');
+                    if (cells.length >= 3) {
+                        const stepText = cells[0].textContent.trim();
+                        const amountText = cells[1].textContent.trim();
+                        const totalText = cells[2].textContent.trim();
+                        
+                        if (stepText !== (isEnglish ? 'TOTAL' : 'মোট')) {
+                            text += `| ${stepText} | ${amountText} | ${totalText} |\n`;
+                        }
+                    }
+                });
+                
+                // Add total row
+                text += isEnglish ? 
+                    `\n© 2024 TOP 1 STEP MAKER - Rhr Team` :
+                    `\n© ২০২৪ টপ ১ স্টেপ মেকার - Rhr Team`;
+                
+                // Copy to clipboard
+                navigator.clipboard.writeText(text)
+                    .then(() => {
+                        // Change button text temporarily
+                        const copyBtn = document.getElementById('copyPlanBtn');
+                        const copyText = copyBtn.querySelector('span');
+                        const originalText = copyText.textContent;
+                        
+                        copyText.textContent = isEnglish ? 'Copied!' : 'কপি করা হয়েছে!';
+                        
+                        setTimeout(() => {
+                            copyText.textContent = originalText;
+                        }, 2000);
+                    })
+                    .catch(err => {
+                        console.error('Failed to copy: ', err);
+                        alert(isEnglish ? 
+                            'Failed to copy to clipboard. Please try again.' :
+                            'ক্লিপবোর্ডে কপি করতে সমস্যা হয়েছে। আবার চেষ্টা করুন।'
+                        );
+                    });
+            }
+            
+            // Add animation to step cards when they come into view
+            const stepCards = document.querySelectorAll('.step-card');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            stepCards.forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.5s, transform 0.5s';
+                observer.observe(card);
+            });
+            
+            // Button hover effects
+            const buttons = document.querySelectorAll('.btn, .action-btn, .top-btn');
+            buttons.forEach(button => {
+                button.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-3px)';
+                });
+                
+                button.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
